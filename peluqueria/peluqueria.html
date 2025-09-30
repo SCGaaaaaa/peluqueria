@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotanda Estilistas - Peluquería y Estética</title>
+<style>
+/* --- Reset y fuentes --- */
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { color:#000; background:#fafafa; line-height:1.6; scroll-behavior: smooth; }
+
+/* --- Header --- */
+header {
+  position:relative;
+  background:url('img/equipo.jpg') no-repeat center center/cover;
+  color:white;
+  text-align:center;
+  height:400px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+header::before {
+  content:"";
+  position:absolute;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.35);
+  z-index:1;
+}
+.titulos { position:relative; z-index:2; }
+.Peluqueria { font-family: 'Montserrat', sans-serif; font-weight:600; font-size:42px; letter-spacing:6px; color:#000; margin:0; }
+.Nuria { font-family: 'Great Vibes', cursive; font-size:56px; font-style:italic; color:#000; margin:10px 0; }
+.Estilistas { font-family: 'Montserrat', sans-serif; font-weight:300; font-size:18px; letter-spacing:4px; color:#000; margin:0; }
+
+/* --- Navbar --- */
+nav {
+  position:sticky;
+  top:0;
+  background:#000;
+  color:white;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:10px;
+  z-index:100;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  margin:5px 15px;
+  font-weight:bold;
+  transition:color 0.3s;
+  pointer-events: none; /* desactiva clic */
+  cursor: default;      /* cursor normal */
+}
+
+/* --- Botón reservar cita --- */
+.btn-reservar {
+  display:inline-block;
+  margin:20px auto;
+  padding:12px 25px;
+  background:#000;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:1rem;
+  transition: background 0.3s;
+}
+.btn-reservar:hover { background:#333; }
+
+/* --- Modal --- */
+.modal {
+  display:none;
+  position:fixed;
+  z-index:1000;
+  left:0; top:0;
+  width:100%; height:100%;
+  overflow:auto;
+  background-color:rgba(0,0,0,0.5);
+}
+.modal-content {
+  background:white;
+  margin:10% auto;
+  padding:20px;
+  border-radius:10px;
+  max-width:500px;
+  position:relative;
+  transition: transform 0.3s ease;
+}
+.modal-content h3 { margin-bottom:15px; }
+.modal-content label { display:block; margin-top:10px; font-weight:bold; }
+.modal-content input, .modal-content textarea {
+  width:100%; padding:8px; margin-top:5px; border-radius:5px; border:1px solid #ccc;
+}
+.modal-content button[type="submit"] {
+  margin-top:15px;
+  padding:10px 20px;
+  background:#000;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+.modal-content button[type="submit"]:hover { background:#333; }
+#cerrarModal {
+  position:absolute;
+  top:10px; right:15px;
+  background:none;
+  border:none;
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+/* --- Quiénes somos (dos columnas) --- */
+.somos-container {
+  display:flex;
+  gap:30px;
+  max-width:1200px;
+  margin:40px auto;
+  padding:20px;
+}
+.somos-container img { width:50%; border-radius:10px; }
+.somos-container .somos-text { flex:1; text-align:left; font-size:1.1rem; line-height:1.6; }
+
+/* --- Servicios --- */
+section#servicios { padding:60px 20px; max-width:1100px; margin:auto; }
+.services { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.card { background:white; border-radius:10px; padding:20px; box-shadow:0 4px 12px rgba(0,0,0,0.1); text-align:center; }
+.card img { width:100%; border-radius:10px; margin-bottom:15px; }
+
+/* --- Info en dos columnas desde Nuestro Equipo --- */
+.info-container {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:30px;
+  margin:40px auto;
+  max-width:1200px;
+}
+.info-right section { margin-bottom:40px; }
+
+/* --- Equipo --- */
+.team-members { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+
+/* --- Mapa --- */
+.mapa-enlace { width:100%; height:auto; border-radius:10px; cursor:pointer; transition:transform 0.2s ease-in-out; margin-top:10px; }
+.mapa-enlace:hover { transform:scale(1.05); }
+
+/* --- Horario --- */
+.horario { list-style:none; padding:0; }
+.horario li { margin:5px 0; }
+
+/* --- Reseñas --- */
+#reseñas { margin-top: 40px; }
+#reseñas h3 { margin-top:0; margin-bottom:20px; }
+.reseñas { display:flex; flex-direction:column; gap:15px; }
+.reseña-card { background:white; border-radius:10px; padding:15px; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+
+/* --- Blog interactivo --- */
+.blog { max-width:1100px; margin:40px auto; padding:20px; }
+.blog-post { background:white; border-radius:10px; padding:20px; margin-bottom:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1); cursor:pointer; overflow:hidden; transition: max-height 0.3s ease; max-height:50px; }
+.blog-post.expanded { max-height:500px; }
+.blog-post h3 { margin-bottom:0; }
+
+/* --- Responsive --- */
+@media(max-width:900px) {
+  .info-container { grid-template-columns:1fr; }
+  .somos-container { flex-direction:column; }
+  .somos-container img { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="titulos">
+    <h1 class="Peluqueria">PELUQUERIA</h1>
+    <h2 class="Nuria">Nuria Cotanda</h2>
+    <h3 class="Estilistas">ESTILISTAS</h3>
+  </div>
+</header>
+
+<nav>
+  <a>Quiénes somos</a>
+  <a>Servicios</a>
+  <a>Nuestro Equipo</a>
+  <a>Contacto</a>
+</nav>
+
+<div style="text-align:center;">
+  <button class="btn-reservar" id="abrirModal">Reservar cita</button>
+  <p>(Pude reservar a traves de este boton o llamando al numero que aparece en el apartado de contactanos)</p>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modalContacto">
+  <div class="modal-content">
+    <button id="cerrarModal">&times;</button>
+    <h3>Reservar cita</h3>
+    <form id="formCita" action="https://formspree.io/f/tu_form_id" method="POST">
+      <label>Nombre:</label>
+      <input type="text" name="name" required>
+      <label>Email:</label>
+      <input type="email" name="email" required>
+      <label>Fecha y hora:</label>
+      <input type="datetime-local" name="fecha" required>
+      <label>Mensaje:</label>
+      <textarea name="mensaje" rows="4"></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+</div>
+
+<!-- Quiénes somos -->
+<section id="somos" class="somos-container">
+  <img src="img/equipo_grupo.jpg" alt="Foto del equipo">
+  <div class="somos-text">
+    <h2>Quiénes somos</h2>
+    <p>En Cotanda Estilistas creemos que cada persona merece sentirse única y especial. Nuestro equipo está formado por profesionales apasionados por la belleza y el cuidado personal, comprometidos en ofrecer un servicio cercano y personalizado.
+
+Cada visita a nuestra peluquería es una experiencia pensada para ti: desde el momento en que entras hasta que sales, queremos que te sientas cómodo, relajado y con la seguridad de que recibirás el mejor asesoramiento y tratamiento.
+</p>
+  </div>
+</section>
+
+<!-- Servicios -->
+<section id="servicios">
+  <h2 style="text-align:center; margin-bottom:30px;">Nuestros Servicios</h2>
+  <div class="services">
+    <div class="card"><img src="https://www.shutterstock.com/image-photo/client-satisfaction-cheerful-woman-short-600nw-2317963787.jpg"><h4>Peluquería</h4><p>Cortes y coloración...</p></div>
+    <div class="card"><img src="https://joseppons.com/formacion/wp-content/uploads/2018/09/04-estetica-especializacion.png"><h4>Estética</h4><p>Servicios de belleza...</p></div>
+    <div class="card"><img src="https://www.ccmonteclaro.com/wp-content/uploads/2021/01/tratamiento-peluqueria.jpg"><h4>Tratamientos</h4><p>Tratamientos capilares...</p></div>
+  </div>
+</section>
+
+<!-- Info en dos columnas -->
+<div class="info-container">
+  <div class="info-left">
+    <section id="equipo">
+      <h2 style="text-align:center; margin-bottom:30px;">Nuestro Equipo</h2>
+      <div class="team-members">
+        <div class="card"><img src="img/miembro1.jpg" alt=""><h4>Nombre Apellido</h4><p>Especialista</p></div>
+        <div class="card"><img src="img/miembro2.jpg" alt=""><h4>Nombre Apellido</h4><p>Especialista</p></div>
+      </div>
+    <!-- Reseñas -->
+     <section id="reseñas">
+      <h2>Reseñas de clientes</h2>
+      <div class="reseñas">
+        <div class="reseña-card">
+          <p>"Soy de Argentina y me vine a vivir a España hace tres años. Tengo un montón de remolinos en la cabeza y una de mis preocupaciones era poder encontrar a alguien que me corte el pelo como a mi me gusta ya que soy muy exigente. EN POCAS PALABRAS, Nuria es una excelente peluquera y por sobre todas las cosas muy detallista y meticulosa. La recomiendo absolutamente 🙌🏻" - Jorge Enrique Green Martinez</p>
+        </div>
+        <div class="reseña-card">
+          <p>"Recomendable 100% Salón muy bonito y acogedor, el trato es exquisito. Nuria es muy buena profesional y encantadora. Muy satisfecha con los tratamientos realizados." - Esperanza Benjumeda</p>
+        </div>
+        <div class="reseña-card">
+          <p>"Tres generaciones de mujeres confiamos en su buen hacer y excelente trato. En mi caso, desde hace más de 20 años. Totalmente recomendable." - Amparo Comes</p>
+        </div>
+        <div class="reseña-card">
+          <p>"Hace 30 años que soy cliente y nunca he tenido ni una mala palabra ni ninguna queja. Mi calificación sobre 5 un 10.👍🏾👍🏾👍🏾" - Paco Soler</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="info-right">
+    <section id="direccion">
+      <h3>Dirección</h3>
+      <p>C. María Zambrano, 22, 46183 Valencia</p>
+      <a href="https://maps.app.goo.gl/APLbVqosvh6nEybf7" target="_blank"><img src="img/mapa.png" class="mapa-enlace" alt="Ver en Google Maps"></a>
+    </section>
+
+    <section id="horario">
+      <h3>Horario</h3>
+      <ul class="horario">
+        <li>Lunes: 9:30 - 19:30</li>
+        <li>Martes: 9:30 - 19:30</li>
+        <li>Miércoles: 9:30 - 19:30</li>
+        <li>Jueves: 9:30 - 19:30</li>
+        <li>Viernes: 9:30 - 19:30</li>
+        <li>Sábado: 9:00 - 14:00</li>
+        <li>Domingo: Cerrado</li>
+      </ul>
+    </section>
+
+    <section id="contacto">
+      <h3>Contáctanos</h3>
+      <p>Teléfono: <a href="tel:+34650351801">+34 650 35 18 01</a></p>
+      <p>Email: <a href="mailto:info@cotandaestilistas.com">info@cotandaestilistas.com</a></p>
+      <p>Síguenos en: <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+    </section>
+  </div>
+</div>
+
+<!-- Blog -->
+ <section class="blog">
+  <h2>Blog</h2>
+  <div class="blog-post">
+    <h3>Consejos para cuidar tu cabello en verano</h3>
+    <p>Hidrátalo constantemente con productos sin enjuague y mascarillas nutritivas, protege tu melena del sol con sombreros y protectores UV, y aclara el cabello con agua dulce después de bañarte en el mar o piscina para eliminar sal y cloro. Además, evita el calor excesivo de secadores y planchas, opta por champús suaves y hazte un corte de puntas antes y después del verano para mantener el cabello sano</p>
+  </div>
+  <div class="blog-post">
+    <h3>Consejos para retrasar la calvicie lo maximo posible</h3>
+    <p>Mantén una dieta equilibrada rica en vitaminas y minerales, reduce el estrés, evita tratamientos capilares agresivos, usa productos suaves y busca opciones médicas como minoxidil si un profesional lo recomienda.</p>
+  </div>
+  <div class="blog-post">
+    <h3>Peinados de tendencia 2025 en mujeres</h3>
+    <p>Los peinados de tendencia para 2025 se centran en la versatilidad, las capas y las texturas naturales. Destacan cortes como el Shaggy, el Butterfly y diversas versiones del Bob, que ofrecen volumen y movimiento. Los flequillos, en especial los desfilados o rectos, y los acabados con ondas o rizos naturales son clave. Para recogidos, los moños y las trenzas, así como las coletas altas y los semirecogidos con efecto "lifting", también marcan tendencia.</p>
+  </div>
+  <div class="blog-post">
+    <h3>Peinados de tendencia 2025 en hombres</h3>
+    <p>Los peinados de tendencia para hombres en 2025 incluyen el moderno mullet, el buzz cut con textura o diseños geométricos, y el corte French crop con flequillo texturizado. Otros estilos populares son el Bro Flow (cabello largo y texturizado), el Caesar Cut clásico, y los peinados desvanecidos (fade) en sus variaciones. También se ven los estilos de los años 70 y 90 como los peinados con capas suaves y el look.</p>
+</div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Cotanda Estilistas - Todos los derechos reservados</p>
+</footer>
+
+<script>
+// --- Modal ---
+const btnAbrir = document.getElementById('abrirModal');
+const modal = document.getElementById('modalContacto');
+const btnCerrar = document.getElementById('cerrarModal');
+
+btnAbrir.addEventListener('click', () => modal.style.display = 'block');
+btnCerrar.addEventListener('click', () => modal.style.display = 'none');
+window.addEventListener('click', e => { if(e.target == modal) modal.style.display = 'none'; });
+
+// --- Validación y mensaje de gracias ---
+const form = document.getElementById('formCita');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const errores = [];
+  if(form.name.value.trim() === '') errores.push("Nombre obligatorio");
+  if(form.email.value.trim() === '') errores.push("Email obligatorio");
+  if(form.fecha.value === '') errores.push("Fecha obligatoria");
+  if(errores.length>0){ alert(errores.join("\n")); } 
+  else { form.innerHTML="<h3>¡Gracias por reservar tu cita!</h3><p>Te contactaremos pronto.</p>"; }
+});
+
+// --- Blog interactivo ---
+document.querySelectorAll('.blog-post').forEach(post => {
+  post.addEventListener('click', () => post.classList.toggle('expanded'));
+});
+
+// --- Scroll activo en menú ---
+const secciones = document.querySelectorAll('section, header');
+const enlaces = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let scrollPos = window.scrollY + 150;
+  secciones.forEach((sec, i) => {
+    if(scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight){
+      enlaces.forEach(a => a.classList.remove('active'));
+      if(enlaces[i]) enlaces[i].classList.add('active');
+    }
+  });
+});
+</script>
+</body>
+</html>
